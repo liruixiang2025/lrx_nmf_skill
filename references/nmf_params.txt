@@ -1,0 +1,61 @@
+# NMF workflow parameter template
+# Run with:
+# bash scripts/run_full_nmf_workflow_in_env.sh --params <this_file>
+
+# Runtime environment declaration (WSL/Linux)
+# Leave runtime env unset to use the default self-contained location:
+# <skill_root>/_runtime/
+# runtime_mamba_root_prefix =
+# runtime_conda_pkgs_dirs =
+# runtime_env_prefix =
+# runtime_r_libs_user =
+
+# Input path (.rds, .RData/.rda, or .h5ad)
+input_path = /mnt/d/xunicpan/LUSCNMFCODEX/v51.rds
+# Backward-compatible key (optional)
+input_rds =
+# For .h5ad input: X or raw
+h5ad_matrix_source = X
+# Optional explicit python path inside env
+runtime_python_bin = python
+# For .RData/.rda input: object name (optional)
+rdata_object =
+
+# Optional GMT overrides for pathway sets
+# If empty, script uses msigdbr
+gmt_c5_bp =
+gmt_h =
+# Skip enrichment (true/false)
+skip_enrichment = false
+
+# Output paths
+nmf_output_root = /mnt/d/xunicpan/LUSCNMFCODEX/NMF_outputs
+# Optional separate figure root (leave empty to save plots with intermediate files)
+figure_output_root =
+# Remove prior outputs for each cell type before writing new results
+clean_celltype_output = true
+
+# Metadata columns and cell type controls
+celltype_col = Celltype..minor.lineage.
+split_by = group
+# Use comma list or auto
+cell_types = CD8Teff,Treg,CD8Tn,Th2
+
+# NMF controls
+k_values = 3:7
+# Automatically sweep k_values, score stability, and pick best k
+auto_select_k = true
+nfeatures = 2000
+nMP = 6
+max_genes = 150
+min_confidence = 0.3
+seed = 123
+
+# Enrichment controls
+species = Homo sapiens
+c5_category = C5
+c5_subcategory = BP
+hallmark_category = H
+
+# Plot controls
+top_n_terms = 12

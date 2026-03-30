@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nmf 技能报告</title>
+  <style>
+    :root {
+      --line: #d8dfe8;
+      --ink: #14202b;
+      --muted: #5b6978;
+      --accent: #0d66c2;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(180deg, #edf4fb 0%, #f7fafc 100%);
+      color: var(--ink);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(20, 32, 43, 0.06);
+    }
+    .hero {
+      padding: 24px 26px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      background: #fbfdff;
+    }
+    .tile .k {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tile .v {
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn.primary {
+      color: var(--accent);
+      background: #edf5ff;
+      border-color: #cfe0f6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+      line-height: 1.75;
+    }
+    li {
+      margin: 2px 0;
+      word-break: break-word;
+    }
+    code {
+      background: #f0f5fa;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+    }
+    .footer {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>nmf 技能中文报告</h1>
+      <p>这份报告基于本地 SKILL.md 自动生成，用于快速了解该技能的用途、目录资源、关键章节和使用方式。原始定义仍以 SKILL.md 为准。</p>
+      <div class="meta">
+        <div class="tile"><span class="k">技能名称</span><div class="v">nmf</div></div>
+        <div class="tile"><span class="k">所在集合</span><div class="v">nmf</div></div>
+        <div class="tile"><span class="k">相对路径</span><div class="v"><code>nmf</code></div></div>
+        <div class="tile"><span class="k">目录层级</span><div class="v">1</div></div>
+        <div class="tile"><span class="k">技能总数</span><div class="v">182</div></div>
+        <div class="tile"><span class="k">生成时间</span><div class="v">2026-03-06 20:52:23</div></div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="SKILL.md">打开原始 SKILL.md</a>
+        <a class="btn" href="../skill_reports_zh_index.html">返回技能总索引</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. 技能用途</h2>
+        <p class="muted">下面展示 frontmatter 中的原始触发说明。它决定技能何时应被使用。</p>
+        <p>Run Seurat plus GeneNMF metaprogram discovery and pathway enrichment for selected single-cell cell types from .h5ad, .rds, or .RData/.rda input. Use when the goal is stable MP identification and stable enrichment output, including per-MP gene lists as one-gene-per-line txt files.</p>
+      </section>
+
+      <section class="card">
+        <h2>2. 正文摘要</h2>
+        <ul><li>Run a single-stage workflow for:</li><li>Cell-type specific GeneNMF metaprogram discovery</li><li>Automatic k_values sweep with stability scoring and best-k selection</li><li>Per-MP gene export (TSV and one-gene-per-line TXT)</li><li>Per-MP enrichment (C5 BP and Hallmark ORA)</li><li>Stable outputs to support tuning of k_values and MP gene counts</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>3. 关键章节</h2>
+        <ul><li>NMF Skill</li><li>Overview</li><li>Required Inputs</li><li>Runtime Environment Declaration</li><li>Run Workflow</li><li>Workflow Behavior</li><li>Main Outputs</li><li>Parameters to Tune</li><li>Resource Files</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>4. 资源目录</h2>
+        <ul>
+          <li>scripts 文件数: 8</li>
+          <li>references 文件数: 9</li>
+          <li>assets 文件数: 0</li>
+          <li>agents 文件数: 1</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>5. 使用建议</h2>
+        <ul><li>优先复用 skill 自带 scripts 中的脚本逻辑。</li><li>需要详细规则或模板时，再按需读取 references 目录。</li><li>该 skill 包含 agents 元数据，通常与工具端的展示和触发相关。</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>6. 目录概览</h2>
+        <ul><li>agents</li><li>references</li><li>scripts</li><li>SKILL.md</li><li>skill_report_zh.html</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>7. scripts</h2>
+        <ul><li>export_h5ad_to_mtx.py</li><li>install_r_packages.R</li><li>run_each_mp_enrichment_param.R</li><li>run_eachmp_in_env.sh</li><li>run_full_nmf_workflow_in_env.sh</li><li>run_nmf_in_env.sh</li><li>run_nmf_multi_param.R</li><li>setup_linux_env.sh</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>8. references</h2>
+        <ul><li>environment-linux.yml</li><li>firstnote.txt</li><li>linux_env_params.txt</li><li>nmf_params.txt</li><li>original_each_mp_enrichment_plots.R</li><li>original_jiaoji_intersection_analysis.R</li><li>original_NMF.R</li><li>original_run_nmf_multi.R</li><li>r_packages.txt</li></ul>
+      </section>
+
+      <section class="card">
+        <h2>9. assets</h2>
+        <p class='muted'>无 assets 目录或目录为空。</p>
+      </section>
+    </div>
+
+    <div class="footer">自动生成路径: <code>nmf/skill_report_zh.html</code></div>
+  </div>
+</body>
+</html>

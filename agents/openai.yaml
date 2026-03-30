@@ -1,0 +1,4 @@
+interface:
+  display_name: "NMF"
+  short_description: "Auto-k stable metaprogram discovery and per-MP enrichment"
+  default_prompt: "Use $nmf to run GeneNMF on .h5ad/.rds/.RData single-cell data with automatic k sweep and stability scoring, then export per-MP gene txt files and enrichment results."

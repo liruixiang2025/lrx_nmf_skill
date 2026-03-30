@@ -1,0 +1,36 @@
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - pip
+  - anndata
+  - numpy
+  - pandas
+  - scipy
+  - h5py
+  - r-base=4.3
+  - r-seurat
+  - r-ggplot2
+  - r-patchwork
+  - r-readr
+  - r-dplyr
+  - r-tidyr
+  - r-tibble
+  - r-viridis
+  - r-rcolorbrewer
+  - r-gridextra
+  - r-msigdbr=7.5.1
+  - r-rcppml
+  - r-remotes
+  - r-biocmanager
+  - r-matrix
+  - bioconductor-complexheatmap
+  - bioconductor-fgsea
+  - c-compiler
+  - cxx-compiler
+  - fortran-compiler
+  - pkg-config
+  - make
+  - git
+

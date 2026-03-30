@@ -1,0 +1,21 @@
+# Additional R packages for this skill env
+# Prefix rules:
+# - plain name: CRAN package
+# - bioc::<name>: Bioconductor package
+# - github::<owner/repo>[:<ref>]: GitHub package
+
+github::carmonalab/GeneNMF
+bioc::fgsea
+bioc::ComplexHeatmap
+Seurat
+RcppML
+patchwork
+readr
+dplyr
+tidyr
+tibble
+ggplot2
+viridis
+RColorBrewer
+gridExtra
+

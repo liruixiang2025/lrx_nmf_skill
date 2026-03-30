@@ -1,0 +1,31 @@
+# FIRST USE NOTE (run once before first real task)
+# Skill: nmf
+# Goal: prepare a stable isolated Linux env and verify runtime.
+
+###############################################################################
+# 0) Define the skill root in WSL
+###############################################################################
+SKILL_ROOT="/absolute/path/to/nmf"
+
+###############################################################################
+# 1) Build/update isolated env (idempotent)
+###############################################################################
+wsl -e bash -lc "bash '${SKILL_ROOT}/scripts/setup_linux_env.sh' --params '${SKILL_ROOT}/references/linux_env_params.txt'"
+
+###############################################################################
+# 2) Verify key R dependencies in that env
+###############################################################################
+wsl -e bash -lc "export MAMBA_ROOT_PREFIX='${SKILL_ROOT}/_runtime/micromamba-root'; export R_LIBS_USER='${SKILL_ROOT}/_runtime/skill-envs/nmf-rlibs'; '${SKILL_ROOT}/_runtime/tools/bin/micromamba' run -p '${SKILL_ROOT}/_runtime/skill-envs/nmf' Rscript - <<'RS'
+library(Seurat)
+library(GeneNMF)
+library(msigdbr)
+library(fgsea)
+library(ComplexHeatmap)
+cat('nmf_r_deps_ok\n')
+RS"
+
+###############################################################################
+# 3) Daily usage
+###############################################################################
+# Run workflow (auto k sweep + stable MP + enrichment):
+# wsl -e bash -lc "bash '${SKILL_ROOT}/scripts/run_full_nmf_workflow_in_env.sh' --params '${SKILL_ROOT}/references/nmf_params.txt'"

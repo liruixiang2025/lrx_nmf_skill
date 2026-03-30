@@ -1,0 +1,15 @@
+# Linux env parameters for this skill (WSL paths)
+# Run:
+# bash scripts/setup_linux_env.sh --params references/linux_env_params.txt
+
+# Leave runtime paths unset to use the default self-contained location:
+# <skill_root>/_runtime/
+# mamba_root_prefix =
+# conda_pkgs_dirs =
+# env_prefix =
+# r_libs_user =
+# pip_cache_dir =
+
+r_packages_file = references/r_packages.txt
+cran_mirror = https://cloud.r-project.org
+
